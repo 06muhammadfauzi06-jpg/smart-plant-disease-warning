@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi Smart Plant Disease Warning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><p class="eyebrow">SIMULASI IoT • TANPA HARDWARE</p><h1>Smart Plant Disease Warning</h1>
+<p>Sistem simulasi peringatan dini risiko lingkungan pada bibit kelapa berbasis parameter virtual.</p></div></header>
+<main class="wrap">
+<section class="notice"><strong>Mode simulasi:</strong> nilai sensor diubah menggunakan slider. Tidak ada ESP32 atau sensor fisik yang diperlukan. Sistem ini menilai faktor lingkungan, bukan mendiagnosis penyakit tanaman.</section>
+<div class="grid">
+<section class="panel"><h2>Kontrol sensor virtual</h2>
+<div class="control"><label for="temp">Suhu udara <b><span id="tempV">28</span> °C</b></label><input id="temp" type="range" min="15" max="40" value="28"></div>
+<div class="control"><label for="rh">Kelembapan udara <b><span id="rhV">78</span> %</b></label><input id="rh" type="range" min="30" max="100" value="78"></div>
+<div class="control"><label for="soil">Kelembapan media tanam <b><span id="soilV">55</span> %</b></label><input id="soil" type="range" min="0" max="100" value="55"></div>
+<div class="control"><label for="leaf">Kebasahan daun <b><span id="leafV">20</span> %</b></label><input id="leaf" type="range" min="0" max="100" value="20"></div>
+<div class="actions"><button id="normal">Kondisi normal</button><button id="humid">Kondisi lembap</button><button id="reset">Reset</button></div>
+</section>
+<section class="panel result"><h2>Status peringatan</h2><div class="score" id="score">15</div><div class="status" id="status">NORMAL</div><p id="explain">Faktor lingkungan relatif terkendali.</p>
+<div class="meter"><div id="bar"></div></div><small>Skor risiko lingkungan: 0–100</small>
+<h3>Indikator yang terdeteksi</h3><ul id="reasons"><li>Suhu berada pada rentang contoh 24–32 °C.</li></ul>
+</section></div>
+<section class="panel"><h2>Log simulasi</h2><p class="muted">Riwayat perubahan parameter selama halaman dibuka.</p><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Suhu</th><th>RH</th><th>Media</th><th>Daun</th><th>Skor</th><th>Status</th></tr></thead><tbody id="logs"></tbody></table></div></section>
+<section class="panel"><h2>Metode perhitungan contoh</h2><ul>
+<li>RH ≥ 85%: +35 poin.</li><li>Kebasahan daun ≥ 60%: +35 poin.</li><li>Suhu 24–32 °C: +15 poin.</li><li>Media tanam sangat basah (≥ 80%): +15 poin.</li>
+</ul><p><b>Interpretasi:</b> 0–29 normal, 30–59 waspada, 60–100 risiko lingkungan tinggi. Bobot dan ambang ini hanya parameter demonstrasi; perlu kalibrasi serta validasi lapangan sebelum dipakai operasional.</p></section>
+</main>
+<footer><div class="wrap">Proyek akademik • SMART PLANT DISEASE WARNING • ESP32 konsep sistem, dashboard ini berjalan mandiri di browser.</div></footer>
+<script src="app.js"></script>
+</body></html>
